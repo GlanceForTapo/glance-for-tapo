@@ -1,0 +1,28 @@
+{
+  "name": "glance-for-tapo",
+  "private": true,
+  "description": "Self-hosted multi-camera viewer for Tapo cameras",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "cd site && node build.mjs",
+    "start": "npm run build && cd site && wrangler dev"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "wrangler": "4.151.2"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@libav.js/variant-mediarecorder-transcoder": "^4.10.6",
+    "@noble/hashes": "2.5.0",
+    "@reclaimprotocol/tls": "^0.2.0",
+    "buffer": "5.7.1",
+    "events": "3.3.0",
+    "mux.js": "^6.3.0",
+    "motion": "13.1.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  }
+}

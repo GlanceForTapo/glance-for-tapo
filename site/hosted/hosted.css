@@ -1,0 +1,26 @@
+.tv {font-size:20px}
+.gate-install { margin-left: auto; min-height: 44px; }
+.bar nav button[data-install] { display:flex; align-items:center; justify-content:center; gap:8px; font:inherit; font-weight:490; border:0; border-radius:10px; color:var(--muted); background:transparent; padding:9px 14px; letter-spacing:-.01em; }
+.bar nav button[data-install]:hover { color:var(--text); background:#f4f4f7; }
+@media(max-width:740px) {
+  .bar nav button[data-install] { flex-direction:column; gap:4px; padding:6px 1px; font-size:11px; min-width:0; }
+}
+.tv :focus-visible {outline:4px solid #8260b9;outline-offset:5px}
+.tv button,.tv a {min-height:48px}
+.tv .mast { padding-inline: 4vw; }
+@media (min-width: 741px) {
+  .tv #settings { max-width: 960px; }
+  .tv #settings h3, .tv #settings strong { font-size: 20px; }
+  .tv #settings .small { font-size: 16px; }
+}
+@media (max-width: 420px) {
+  .tv #settings .panel.row { flex-wrap: wrap; }
+}
+@media(max-width:280px){
+  .mast{padding:12px}.mast .brand{font-size:14px}.brand img{width:24px;height:24px}
+  .entry{padding:10px}.signin{padding:10px;min-width:0}h1{font-size:24px}
+  .stage,.settings{padding:10px}.tile{min-width:0}.tileTop,.tileBottom{padding:6px}
+  .appbar{flex-wrap:wrap;gap:8px;padding:8px}nav{flex-wrap:wrap}
+}
+
+.secure a { color: inherit; text-decoration: underline; }

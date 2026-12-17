@@ -1,0 +1,223 @@
+/* Reuse the viewer's sign-in, typography, controls and pan/tilt pad. */
+#gate {
+  grid-template-columns: minmax(0, 1fr);
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.full-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 510;
+}
+.full-view svg {
+  width: 16px;
+}
+.full-view:hover,
+.privacy a {
+  color: #735093;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+button.plain {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+}
+.signin::before {
+  content: 'Compact view';
+}
+.privacy {
+  margin-top: 14px;
+}
+#signFailure {
+  margin: 0 0 12px;
+}
+@media (min-width: 741px) {
+  #optics {
+    background: center / 92% no-repeat url('/app/optic.webp');
+    filter: grayscale(1) invert(1);
+    mix-blend-mode: multiply;
+  }
+}
+
+.viewer main {
+  width: min(92%, 640px);
+  margin: auto;
+  padding: 16px 0 28px;
+  text-align: center;
+}
+.snapshot-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+  color: #795a9b;
+  font-weight: 510;
+}
+.snapshot-label span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  margin: 16px auto 12px;
+  border-radius: 16px;
+  background: #17171d;
+  color: white;
+}
+.viewer nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.viewer nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+}
+.viewer nav a:not(.primary) {
+  background: var(--surface);
+}
+.viewer nav a:not(.primary):hover {
+  background: #e8e1f3;
+}
+.previous svg {
+  transform: rotate(90deg);
+}
+.next svg {
+  transform: rotate(-90deg);
+}
+.viewer .primary {
+  flex: 0 1 180px;
+}
+.ptzPad {
+  width: min(100%, 168px);
+  margin: 16px auto 0;
+}
+.ptz-right {
+  grid-column: 3;
+}
+.ptz-left,
+.ptz-right {
+  grid-row: 2;
+}
+.ptz-up {
+  grid-row: 1;
+}
+.ptz-down {
+  grid-row: 3;
+}
+
+/* On a watch, put the task first and navigation below the controls. */
+@media (max-width: 280px) {
+  #gate {
+    grid-template-rows: 1fr auto;
+  }
+  .mast {
+    order: 1;
+    justify-content: center;
+    padding: 0;
+  }
+  .mast .brand {
+    gap: 0;
+    font-size: 0;
+  }
+  .brand img {
+    width: 22px;
+    height: 22px;
+  }
+  .entry,
+  .viewer main {
+    width: calc(100% - 16px);
+    padding: 8px 0 0;
+  }
+  .signin::before {
+    content: none;
+  }
+  .signin h1,
+  .viewer h1 {
+    font-size: 18px;
+  }
+  #signHint,
+  .signin .signNotice,
+  .privacy {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  #signHint {
+    margin: 5px 0 8px;
+  }
+  .signin .signNotice {
+    padding: 8px;
+  }
+  .acknowledge {
+    min-height: 44px;
+    margin-top: 4px;
+    gap: 6px;
+  }
+  .signin input:not([type='checkbox']),
+  .submit {
+    min-height: 44px;
+    padding: 8px;
+  }
+  #signMfa {
+    font: 18px/1.25 var(--mono);
+    letter-spacing: 0.24em;
+  }
+  .submit {
+    margin-top: 8px;
+  }
+  .snapshot-label {
+    margin-bottom: 0;
+    font-size: 12px;
+  }
+  .picture {
+    margin: 6px auto;
+    border-radius: 10px;
+  }
+  .viewer nav {
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .viewer .primary {
+    padding: 0;
+    flex: 1;
+  }
+  .ptzPad {
+    padding: 1px;
+    gap: 0;
+    margin-top: 8px;
+  }
+}
+@media (max-width: 211px) {
+  .previous + .primary span {
+    display: none;
+  }
+}
+@media (max-width: 170px) {
+  .signin h1,
+  .viewer h1 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 156px) {
+  .viewer main {
+    width: calc(100% - 4px);
+    padding-top: 4px;
+  }
+  .viewer nav {
+    gap: 0;
+  }
+}
+
+#screen { display: contents; }

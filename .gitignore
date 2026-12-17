@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+dist/
+web/app.js
+web/.app-*.tmp
+.env
+.env.*
+*.log
+*.zip
+*.vault
+*.vault.*
+*.key
+*.pem
+.wrangler/
+.dev.vars*
+site/wrangler.local.jsonc

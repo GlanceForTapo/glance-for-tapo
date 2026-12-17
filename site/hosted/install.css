@@ -1,0 +1,35 @@
+.install-dialog {
+  box-sizing: border-box;
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow: auto;
+  padding: 28px;
+  border: 1px solid #e7e7ec;
+  border-radius: 24px;
+  color: #18181b;
+  background: #fff;
+  box-shadow: 0 24px 80px #18181b26;
+  font: 16px/1.5 Geist, system-ui, sans-serif;
+  overscroll-behavior: contain;
+}
+.install-dialog::backdrop { background: #18181b66; backdrop-filter: blur(6px); }
+.install-app-icon { display: block; border-radius: 16px; margin-bottom: 20px; }
+.install-dialog h2 { font-size: 26px; letter-spacing: -.035em; margin: 0 0 8px; }
+.install-dialog p { margin: 0 0 20px; color: #62626c; }
+.install-steps { display: grid; gap: 18px; padding-left: 22px; margin: 24px 0; }
+.install-steps li { padding-left: 6px; }
+.install-steps strong, .install-steps span { display: block; }
+.install-steps span { margin-top: 3px; color: #62626c; font-size: 15px; }
+.install-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.install-actions button { font: inherit; cursor: pointer; border-radius: 12px; min-height: 46px; padding: 10px 20px; border: 1px solid #dddde3; }
+.install-actions .install-confirm { background: #18181b; color: #fff; border-color: #18181b; }
+.install-close { background: #fff; color: #18181b; }
+.install-actions button:focus-visible { outline: 3px solid #8260b9; outline-offset: 3px; }
+.install-status:empty { display: none; }
+.install-actions button[hidden], [data-install][hidden] { display: none !important; }
+[data-install]:disabled { opacity: .6; cursor: wait; }
+.top nav button[data-install] { min-height: 44px; font: inherit; }
+@media (max-width: 760px) {
+  .top nav button[data-install] { padding: 12px 0; text-align: left; border-bottom: 1px solid #e7e7ec; font-size: 18px; }
+  .install-dialog { padding: 24px; }
+}
